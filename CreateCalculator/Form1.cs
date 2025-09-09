@@ -33,6 +33,7 @@ namespace CreateCalculator
         }
 
         // transfered project path to D:// if seen true
+        // if shown delete this later
 
         // buttons from 0-9
         //0
