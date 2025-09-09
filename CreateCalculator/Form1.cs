@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
 namespace CreateCalculator
 {
     public partial class Form1 : Form
@@ -16,6 +17,7 @@ namespace CreateCalculator
         double result = 0; 
         string operation = "";
         bool operationPending = false;
+        bool justCalculated = false;
 
         public Form1()
         {
@@ -40,6 +42,15 @@ namespace CreateCalculator
         private void button16_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -47,6 +58,14 @@ namespace CreateCalculator
         private void button12_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -54,6 +73,15 @@ namespace CreateCalculator
         private void button11_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -61,6 +89,15 @@ namespace CreateCalculator
         private void button9_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -68,6 +105,14 @@ namespace CreateCalculator
         private void button8_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -75,6 +120,15 @@ namespace CreateCalculator
         private void button7_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -82,6 +136,15 @@ namespace CreateCalculator
         private void button5_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -89,6 +152,15 @@ namespace CreateCalculator
         private void button1_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -96,6 +168,15 @@ namespace CreateCalculator
         private void button2_Click_1(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -103,6 +184,15 @@ namespace CreateCalculator
         private void button4_Click_2(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -110,6 +200,15 @@ namespace CreateCalculator
         private void button15_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = "";
+                textBox1.Text = "";
+                textBox2.Text = "";
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -157,6 +256,7 @@ namespace CreateCalculator
             operation = "";
             operationPending = false;
             textBox1.Text = "";
+            textBox2.Text = "";
         }
 
 
@@ -165,24 +265,27 @@ namespace CreateCalculator
         private void button3_Click_1(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                currentInput = result.ToString(); // continue from last result
+                justCalculated = false;
+            }
             currentInput += button.Text;
             textBox1.Text = currentInput;
 
-            //if (operationPending)
-            //{
-            //    Evaluate();
-            //}
-
-            //Button button = (Button)sender;
-            //operation = button.Text;
-            //result = double.Parse(currentInput);
-            //currentInput = "";
-            //operationPending = true;
         }
         // multiply
         private void button6_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated) {
+                textBox2.Text = result.ToString();
+                currentInput = result.ToString();
+                justCalculated = false;
+            }
+
             currentInput += button.Text;
             textBox1.Text = currentInput;
             
@@ -192,6 +295,13 @@ namespace CreateCalculator
         private void button14_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+
+            if (justCalculated)
+            {
+                textBox2.Text = result.ToString();
+                currentInput = result.ToString();
+                justCalculated = false;
+            }
             currentInput += button.Text;
             textBox1.Text = currentInput;
             
@@ -201,6 +311,12 @@ namespace CreateCalculator
         private void button10_Click(object sender, EventArgs e)
         {
             Button button = (Button)sender;
+            if (justCalculated)
+            {
+                textBox2.Text = result.ToString();
+                currentInput = result.ToString();
+                justCalculated = false;
+            }
             currentInput += button.Text;
             textBox1.Text = currentInput;
         }
@@ -208,14 +324,32 @@ namespace CreateCalculator
         // equal
         private void button13_Click(object sender, EventArgs e)
         {
+            textBox2.Text = textBox1.Text + "=";
+
             System.Data.DataTable table = new System.Data.DataTable();
             table.Columns.Add("expression", string.Empty.GetType(), textBox1.Text);
             System.Data.DataRow row = table.NewRow();
             table.Rows.Add(row);
-            double result = double.Parse((string)row["expression"]);
+            double evalResult = double.Parse((string)row["expression"]);
 
+            result = evalResult;
             textBox1.Text = result.ToString();
+
+            currentInput = result.ToString();
+            justCalculated = true;
             // Evaluate();
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+       
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
