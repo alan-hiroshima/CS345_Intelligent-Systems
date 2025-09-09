@@ -32,6 +32,8 @@ namespace CreateCalculator
 
         }
 
+        // transfered project path to D:// if seen true
+
         // buttons from 0-9
         //0
         private void button16_Click(object sender, EventArgs e)
